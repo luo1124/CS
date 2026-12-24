@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>圣诞开箱 · 10 秒逐秒分镜</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#182f2a;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}main,.bar{width:min(1220px,94%);margin:auto}button,a{font:inherit;color:inherit}button,select{cursor:pointer;font:inherit;padding:9px 15px;background:white;border:1px solid #d3dbd6;border-radius:10px;color:#153d34}button:hover,select:hover{border-color:#15654e}a{text-underline-offset:4px}header{background:#133d34;color:#fffdf6}.bar,.line,.transport{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar{min-height:78px;padding:12px 0}.spacer{margin-right:auto}h1,h2,h3,p,figure{margin:0}h1{font-size:24px;letter-spacing:2px}h1 b{font:500 15px system-ui;color:#f6ce90;letter-spacing:1px}h2{font-size:22px;letter-spacing:1px}h3{font-size:16px}.badge{font-weight:650;color:#ae352d;letter-spacing:.6px;font-size:13px}.hot{background:#b6352d;color:white;border-color:transparent;font-weight:650}.hot:hover{background:#962d27;border-color:#962d27}header .hot{background:#f7d7a0;color:#243c31}header select{background:#285349;color:white;border-color:#568071}small,.sub{font-size:13px;color:#5d7069}.start{padding:17px 2px}.start strong{color:#a12520}.board{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;padding:22px;background:#fff;border-radius:19px;border:1px solid #dce1da}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}.pane{background:#efeee8;display:block;width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:9px;border:1px solid #dbdfd9}video.pane{background:#131a19}figcaption{display:flex;justify-content:space-between;gap:4px;color:#426259;font-size:13px;padding:0 0 8px;white-space:nowrap}#caption{color:#ad322b;font-weight:bold}.note{display:flex;flex-direction:column;gap:11px;padding:3px 5px 0 0}.clock{color:#b6352d;font:bold 30px/1.3 ui-monospace,Consolas,monospace;letter-spacing:-1px}.clock small{letter-spacing:0;font-size:15px;font-weight:400}.note p{line-height:1.85;font-size:16px;letter-spacing:.2px}.secs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.secs button{padding:6px 1px;font-size:13px}.secs b{display:block;font:12px/1.5 Consolas,monospace;color:#6b7972}.secs .on,.transport .on{background:#163e34;color:#fff;border-color:#163e34}.secs .on b{color:#ecd1a3}.bottom{margin-top:auto}.transport{gap:8px;padding-top:6px}.transport button{padding:7px 13px;font-size:14px}input{width:100%;margin:8px 0;accent-color:#b6352d;cursor:pointer}#ref{font-size:13px;background:#eff4ef;color:#27594a;padding:9px 12px;border-radius:7px}.heading{margin:26px 0 12px}.grid,.refs{display:grid;gap:10px;grid-template-columns:repeat(8,minmax(0,1fr))}.grid button{padding:5px 5px 8px;line-height:1.35;position:relative;font-size:13px}.grid img,.refs img{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:7px}.grid small{display:block;font:600 13px/1.65 Consolas,monospace;margin-top:4px}.grid button.on{border-color:#b6352d;box-shadow:0 0 0 2px #b6352d}.grid button.on small{color:#b6352d}.idx{position:absolute;left:8px;top:9px;border-radius:5px;padding:3px 6px;color:#fff;background:#174135;font:600 12px Consolas,monospace}.refs{grid-template-columns:1fr 1fr 1fr 1.7fr 1.7fr 1fr}.refs a{font-size:13px;text-decoration:none;text-align:center;background:white;border-radius:10px;padding:7px}.refs img{aspect-ratio:unset;height:170px;margin-bottom:7px}.docs{background:white;border:1px solid #dde1db;border-radius:16px;padding:18px 22px;margin-top:25px}details{margin-top:16px;border-top:1px solid #d8e1da;padding-top:12px}summary{cursor:pointer;font-weight:600}textarea,pre{font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif;width:100%;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}textarea{height:340px;padding:12px;border-radius:7px;border-color:#d7ded8}footer{padding:24px 0 36px;font-size:13px;color:#597066}#msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#163e34;color:#fff;padding:10px 16px;border-radius:10px;box-shadow:0 4px 14px #0002;z-index:2}#msg:empty{display:none}
+@media(min-width:1100px) and (max-height:860px){main,.bar{max-width:1100px}.board{grid-template-columns:.88fr 1fr;gap:20px;padding:17px}.note{gap:7px}.bar{min-height:65px}.note p{font-size:15px}.start{padding:12px 0}.heading{margin:17px 0 12px}}
+@media(max-width:960px){.board{grid-template-columns:1fr}.pair{max-width:520px;margin:auto;width:100%}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.refs{grid-template-columns:repeat(3,minmax(0,1fr))}.refs img{height:145px}.board{gap:12px}.bar .spacer{width:100%}}
+@media(max-width:580px){.board,.docs{padding:12px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.refs{grid-template-columns:repeat(2,minmax(0,1fr))}.secs button{font-size:12px}.pair{gap:6px}figcaption{font-size:11px}h2{font-size:18px}.note p{font-size:15px}button,select{font-size:14px;padding:8px}.start{font-size:14px}.bar{gap:7px}.idx{font-size:10px}.transport button{padding:6px 9px}}
+</style></head>
+<body>
+<header><div class="bar"><h1 class="spacer">圣诞开箱　<b>10 s　/　HappyWan</b></h1>
+<select aria-label="草图上传方案" id="mode"><option value="all">16 张草图 · 逐秒版</option><option value="one">1 张草图 · 精简版</option></select>
+<button class="hot" data-copy="all">复制完整提示词</button></div></header>
+<main>
+<div class="line start"><span id="help" class="spacer"></span><a href="使用说明.txt" target="_blank">使用说明</a>　<a href="#copy">分开复制 ↓</a></div>
+<section class="board" id="top">
+<div class="pair"><figure><figcaption><span>动作深度</span><span id="deep">30 fps</span></figcaption><video id="v" muted class="pane" preload="auto" playsinline src="01_上传这23个文件/22_深度动作_10s_无声.mp4"></video></figure>
+<figure><figcaption><span>站位示意</span><span id="caption"></span></figcaption><a id="full" href="01_上传这23个文件/06_00.50_回头倒退.png" target="_blank" title="打开单张原图"><img src="01_上传这23个文件/06_00.50_回头倒退.png" id="sketch" class="pane" alt="分镜草图"></a></figure></div>
+<div class="note">
+<div class="line"><div class="clock spacer"><span id="clock">0.00</span><small> / 10.00 s</small></div><span class="badge" id="phase">实拍 · 玄关</span></div>
+<nav class="secs" id="secs" aria-label="逐秒选择"></nav>
+<h2 id="head"></h2><p id="desc"></p><div id="ref"></div>
+<div class="bottom"><input id="seek" type="range" min="0" max="10" step=".01" value="0" aria-label="时间轴"><div class="transport">
+<button class="on" id="play">▶ 播放对照</button><button id="reset">回到开头</button><button id="mute">静音</button><small id="how">深度与原声同步</small></div></div>
+</div></section>
+<audio id="a" preload="auto" src="01_上传这23个文件/23_原片音乐_10s_末2秒渐远.wav"></audio>
+<div class="line heading"><h2 class="spacer">分镜草图　<span class="sub">16 张单图</span></h2><span class="sub">点击跳到对应时间 · 只参考站位、大小和动作</span></div>
+<div id="grid" class="grid"></div>
+<div class="line heading"><h2 class="spacer">固定参考</h2><span class="sub">点击看原图 · 角色仅看三视图 · 封面另用于发布</span></div>
+<div class="refs"><a href="01_上传这23个文件/01_房间装饰前.png" target="_blank"><img src="01_上传这23个文件/01_房间装饰前.png" alt="01　装饰前">01　装饰前</a><a href="01_上传这23个文件/02_房间装饰后.png" target="_blank"><img src="01_上传这23个文件/02_房间装饰后.png" alt="02　装饰后">02　装饰后</a><a href="01_上传这23个文件/03_片尾终态_2s.png" target="_blank"><img src="01_上传这23个文件/03_片尾终态_2s.png" alt="03　片尾终态">03　片尾终态</a><a href="01_上传这23个文件/04_圣诞女孩三视图.png" target="_blank"><img src="01_上传这23个文件/04_圣诞女孩三视图.png" alt="04　圣诞女孩三视图">04　圣诞女孩三视图</a><a href="01_上传这23个文件/05_搬箱男孩三视图.png" target="_blank"><img src="01_上传这23个文件/05_搬箱男孩三视图.png" alt="05　搬箱男孩三视图">05　搬箱男孩三视图</a><a href="02_发布封面_不传入生成/封面图.png" target="_blank"><img src="02_发布封面_不传入生成/封面图.png" alt="封面 · 不上传">封面 · 不上传</a></div>
+<section class="docs" id="copy">
+<div class="line"><h2 class="spacer">生成提示词</h2><button data-copy="pos">复制正向</button><button data-copy="neg">复制反向</button><button class="hot" data-copy="all">复制全文</button></div>
+<p id="copyinfo" style="margin-top:12px"></p>
+<details id="viewer"><summary>展开提示词与反提示词</summary><textarea id="paste" aria-label="提示词全文" readonly></textarea></details>
+<details><summary>生成步骤、参考编号与验收时间</summary><pre>圣诞开箱  /  HappyWan  /  10 秒
+前 8 秒原速实拍感开箱，后 2 秒在定格虚化的原画面上完成片尾。先解压整个文件夹，双击「开始.html」。可逐秒看草图、对照深度和原声，也能直接复制提示词。
+
+01  在公司入口生成
+选择 HappyWan 全能参考中的参考生视频，9∶16 竖屏、1080P、SDR、10 秒、有声。全部素材只作参考。在同一条时间线上生成，逐秒描述之间不切镜。
+默认使用 16 张独立草图。按文件名前两位数字排序，上传「01_上传这23个文件」中的 01–21 图片，再添加 22 视频、23 音频。检查缩略图顺序，三类分别从 1 编号。粘贴「直接粘贴_逐秒提示词_含反提示词.txt」全文。需要手动绑定素材时，在 @ 处选择相应缩略图。
+若希望只给模型一张草图，按 01、02、03、04、05、13、22、23 的顺序选 8 个文件。用「备用_单张草图_含反提示词.txt」。此时文件 13 是 @图6，其余草图留作人工对照。两版描述相同，图片编号各自匹配，两套不要混用。
+若有单独的反向栏，用「开始.html」分别复制正向和反向。单输入框就复制全文。封面单独用于发布，不放到参考区。
+接口参数可用 reference_task_type=reference、ratio=9:16、resolution=1080P、duration=10、dynamic_range=sdr、audio=true。全量模式为 21 张 PNG、1 段 MP4 和 1 条 WAV。公司入口如有另设上限，可用单图版。
+
+02  参考分工
+01 和 02 是同一玄关装饰前后，固定结构只加右上饰物和右柜小屋。03 沿用原片尾定稿，文件名按新时长标注，布局不改。
+04 为上版沿用的圣诞女孩三视图，正面依据最初人物图，侧面和背面是上版补绘。05 为用户提供的男孩三视图，帽子放下。脸、体型、衣饰只依这两份人物设定，黑白草图不定长相。片尾双髻小像以 03 为准。
+06–21 是每张只画一个时刻的站位示意。画面箭头表示动作方向，图中脸、表情、纹样、室内线条与实际动作有细微差异时，分别以三视图、文字、房间图和深度为准。
+   06    0.50 秒    回头倒退
+   07    1.50 秒    转正扶箱
+   08    2.28 秒    右倾让位
+   09    3.13 秒    屈膝下放
+   10    3.83 秒    箱前停顿
+   11    4.50 秒    长盖掀起
+   12    4.76 秒    手套帽尖
+   13    4.93 秒    前景让位
+   14    5.20 秒    抬眼未亮灯
+   15    5.70 秒    亮灯展裙
+   16    6.50 秒    裙纱回落
+   17    7.83 秒    保持笑容
+   18    8.49 秒    字标低点
+   19    8.90 秒    托腮探头
+   20    9.16 秒    探身托礼
+   21    9.82 秒    向前递礼
+22 是 @视频1 的动作深度。1080×1920，30 fps，无声。原深度前 240 帧等速保留，末帧再停 60 帧，后 2 秒只限定底图静止。23 是 @音频1，44.1 kHz、24 位、立体声，时长 10 秒。
+前 8 秒取原片同一时间段，无重排、无变速。原片约 8.33 秒音乐中断，使用原片约 6.50–8.10 秒的四拍循环续接，接缝交叉淡化约 0.10 秒。全轨统一降低约 1.8 dB 防止削波，8 秒起柔和渐远，10 秒归零。没有新增音乐、音效或配音。
+若出片需严格保留原声，静音生成视频，把 23 从 0 秒对齐使用，不叠两条音轨，不重复淡出。
+
+03  关键检查
+原片与深度在前 8 秒的音频对齐偏移为 0 秒。动作密集在 3–5 秒，6–8 秒原片运动幅度很小，后两张草图有意保持近似姿态。时间标注以秒为准，输入深度按 30 fps，生成若用 24 fps 就近核对。
+• 3.25 秒触地，3.30 秒落稳。箱缝居中，前沿约在画高 89%。男孩始终在箱外，女孩从箱内向上，遮挡只发生在近景。
+• 4.37 秒启盖，4.76 秒见帽，5.20 秒先笑，5.33 秒才亮灯。24 fps 从第 0 帧计约第 125 帧已清晰露脸，第 128 帧灯亮。亮灯不改门、锁、墙、地砖缝或镜头，白毛边和皮肤不过曝。
+• 8.00 秒约第 192 帧冻结底图。8.49 秒绳紧，8.69 秒回弹，8.89 秒悬稳，第二个 o 上方托腮。9.29 秒递礼，9.69 秒轻摇，9.90 秒回正。检查 c o o p e r、一个空格、简体万，手腕一直托住盒底，肘尖入画，终点与 03 对齐。
+• 若片尾字形错误，优先保留前 8 秒生成结果。以第 8 秒前最后清晰帧做失焦背景，在剪辑中按 03 校正字形和布局。
+
+HappyWan 规格与参考素材编号
+https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference
+https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide</pre></details>
+</section>
+<footer class="line"><span class="spacer">参考生视频　/　9∶16　/　1080P　/　SDR　/　10 秒　/　有声</span><a href="01_上传这23个文件/22_深度动作_10s_无声.mp4">深度 MP4</a>　<a href="01_上传这23个文件/23_原片音乐_10s_末2秒渐远.wav">原声 WAV</a>　<a href="https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference" target="_blank">HappyWan 规格</a></footer>
+</main><div id="msg" role="status"></div>
+<script>
+const shots=[[6, 0.5, "回头倒退", "01_上传这23个文件/06_00.50_回头倒退.png"], [7, 1.5, "转正扶箱", "01_上传这23个文件/07_01.50_转正扶箱.png"], [8, 2.28, "右倾让位", "01_上传这23个文件/08_02.28_右倾让位.png"], [9, 3.13, "屈膝下放", "01_上传这23个文件/09_03.13_屈膝下放.png"], [10, 3.83, "箱前停顿", "01_上传这23个文件/10_03.83_箱前停顿.png"], [11, 4.5, "长盖掀起", "01_上传这23个文件/11_04.50_长盖掀起.png"], [12, 4.76, "手套帽尖", "01_上传这23个文件/12_04.76_手套帽尖.png"], [13, 4.93, "前景让位", "01_上传这23个文件/13_04.93_前景让位.png"], [14, 5.2, "抬眼未亮灯", "01_上传这23个文件/14_05.20_抬眼未亮灯.png"], [15, 5.7, "亮灯展裙", "01_上传这23个文件/15_05.70_亮灯展裙.png"], [16, 6.5, "裙纱回落", "01_上传这23个文件/16_06.50_裙纱回落.png"], [17, 7.83, "保持笑容", "01_上传这23个文件/17_07.83_保持笑容.png"], [18, 8.49, "字标低点", "01_上传这23个文件/18_08.49_字标低点.png"], [19, 8.9, "托腮探头", "01_上传这23个文件/19_08.90_托腮探头.png"], [20, 9.16, "探身托礼", "01_上传这23个文件/20_09.16_探身托礼.png"], [21, 9.82, "向前递礼", "01_上传这23个文件/21_09.82_向前递礼.png"]],seq=[["倒退进门", "0.00–1.00 秒｜回头找路", "一开场男孩已经背对镜头往屋里倒退，箱子夹在他和门之间。两掌扣住左右棱，肘向外撑开。箱顶高过头顶，约在画高一成处，箱底垂到大腿，正面占画宽约六至七成。0.51 秒左脚向画左下试探落地，隔着左肩回望镜头，眼睛略睁、嘴微张，像在确认身后有没有障碍。0.92 秒重心跟上，指节仍紧贴纸板。", "0.50 秒看 @图6。"], ["回头扶稳", "1.00–2.00 秒｜收回视线，稳住箱子", "1.10 秒先把视线收回，头转向箱子，肩膀稍后跟回正。1.44 秒镜头只见后脑和一侧眼镜腿。1.71 秒另一只脚跟进，两手顺着箱棱微调支点，靠近镜头的背部羊纹自然变大。箱顶轻轻向镜头倾，露出中央的合盖缝。双脚仍错开，后方的门顺势回合。", "1.50 秒看 @图7。"], ["侧身让箱", "2.00–3.00 秒｜给门框让出一条缝", "2.10 秒男孩往画右下侧头探看，右肩压低，腰背随之侧倾，大箱子往画左错开，左棱短暂出画，右棱约在画宽三分之二处。2.50 秒侧倾最深，两掌始终扶住箱侧，手臂吃力却没有打滑。2.75 秒人回到中线，门在身后合上，门锁、柜沿随即对齐 @图1。2.90 秒屈髋屈膝，箱子开始快速下沉。", "2.28 秒看 @图8。"], ["落箱停顿", "3.00–4.00 秒｜落地后多停半拍", "男孩背部向前折，短暂遮住大半箱面。3.13 秒箱顶后沿降到画面中段。3.25 秒箱底接触地面，3.30 秒重量落实，纸板轻颤一下就停。手掌卸力再松开，身体因惯性多沉一点，3.57 秒后只留后脑和肩膀在右下角。他低头盯着安静的箱缝。落稳后箱顶后沿约在画高 57%，前沿约 89%，前缘宽约四分之三，透视近宽远窄，落点从此固定。", "3.13 秒下放看 @图9，3.83 秒停顿看 @图10。"], ["翻盖出箱", "4.00–5.00 秒｜先见帽尖，再见人", "4.10 秒仍然合盖。4.37 秒中缝突然张开，两片长盖各绕自己的外侧折痕掀起，4.50 秒形成窄口，4.60 秒接近竖直再向外倒，前后短盖紧跟着翻落。4.76 秒先见手套、红帽和白绒边，女孩还低着头，仅箱内壁泛淡淡暖红。4.93 秒她从箱内蹬起、肩向两侧打开，男孩的后脑在箱外前景短暂遮住她下半身，随即往下沿撤。此时右墙和柜格仍然是日常状态。", "4.50 秒看 @图11，4.76 秒看 @图12，4.93 秒看 @图13。"], ["笑脸亮灯", "5.00–6.00 秒｜抬眼笑，再亮灯", "女孩挺起上身，5.14 秒抬眼，5.20 秒望向镜头，眼尾弯起，笑意从嘴角带到面颊，自然露齿。男孩完全退出下沿。她双手沿原片展臂轨迹牵开绿金裙纱，脚始终留在箱内，小腿被前沿遮住。笑脸已经清楚，5.33 秒才在两帧内显出 @图2 右上角的垂挂松枝、红莓、酒红蝴蝶结和一对金铃，枝间微灯与柜格里的白色小屋灯同时亮起，随后常亮。只给附近墙面添暖色反光。5.70 秒起身的冲力收住，胯略偏画左，头肩略偏画右，画左的手稍高，帽球和发梢迟半拍落下。", "5.20 秒未亮灯看 @图14，5.70 秒亮灯后看 @图15。"], ["裙纱回落", "6.00–7.00 秒｜笑着稳住姿势", "保持原片近乎静止的停留。女孩仍看镜头，手指捏住两侧裙纱，手腕高度不变。6.10 秒帽球最后轻颤一下，6.50 秒薄纱在两手间回落一点，肩头只见细微呼吸。6.90 秒裙边余摆收尽。笑意和眼神持续，鼻翼、嘴角自然放松，双脚、纸箱、门和灯饰原位不动。", "6.50 秒看 @图16。"], ["留住笑容", "7.00–8.00 秒｜给观众看清这张笑脸", "保持同一姿态和原景别。7.30 秒、7.70 秒的音乐拍点让笑容停留，不再添加第二次动作。手仍牵着裙纱，目光和镜头相接，白绒、眼神光与发丝保持清楚。直到 8.00 秒前，实拍层仍是清晰的同一帧构图。", "7.83 秒看 @图17。"], ["字标回弹", "8.00–9.00 秒｜金绳绷紧，小像探头", "8.00 秒锁死上一瞬的实拍底图，整层迅速失焦、轻压暗，到 8.40 秒只剩红帽、白绒、绿裙与箱口的柔软色块。前景始终清晰。8.09 秒两根金绳牵着整行「cooper 万」从画顶落下，8.49 秒绳子绷紧，字心落到画高 60%，8.69 秒弹回 49%，8.89 秒在 52% 附近悬稳。小铃滞后轻摆。回弹将近结束时，茱莉从第二个 o 后面探出双髻与眼睛，戴露指手套的双拳并拢托住下巴，微歪头，娇羞地抬眼望向镜头，脸旁亮出两颗小粉心。", "8.49 秒低点看 @图18，8.90 秒托腮看 @图19。"], ["探身递礼", "9.00–10.00 秒｜把礼物递到眼前", "字标与托腮小像保持清晰。9.00 秒送礼女孩从画面左下边缘探进来，右手扒住左边框，左掌已托着系金带的墨绿礼盒，先低头看一眼礼物。肩膀带着上臂、弯肘、前臂、手掌与礼物一同入画，肘尖与画底留缝。9.29 秒她抬眼冲镜头笑，肩膀前送、左肘自然展开，将礼物从胸前递向观众。掌心始终贴住盒底，拇指扶侧面。手和礼物一起轻缓摇一次，从微偏左到 9.69 秒微偏右，幅度各约 5 度，9.90 秒回正。她无声地笑出「圣诞快乐～」的口型，金丝带跟着轻颤。最后稳在 @图3 的布局，文字最醒目。", "9.16 秒入画看 @图20，9.82 秒送礼看 @图21。"]],prompts={"all": "制作 10.00 秒、竖屏 9∶16、1080P 真人实拍感圣诞短片。0–8 秒同一玄关、同一固定机位、一镜到底。8–10 秒只冻结并虚化实拍背景，片尾前景单独运动。下文各秒连续衔接，所有时间均从片头起算，左右以观众视角为准。\n\n【参考素材分工】\n@视频1 控制前 8 秒机位、焦段、原速走位、体积、前后遮挡和动作时机。沿用室内略高的轻俯拍，镜头不跟人走。@音频1 从 0 秒对齐，作为全片唯一原声。草图与深度冲突时，以深度的运动路径和透视为准。\n@图5 是唯一搬箱男孩的外形依据。短黑发、细黑框眼镜、脸形与五官比例、身高体态严格对齐同一位青年。宽松黑卫衣的帽子始终放在背后，正面素黑，袖口金祥云，背后金圆框内蓝白卷角羊与祥云，大小、朝向、位置固定。宽松黑裤和白鞋不变。\n@图4 是唯一出箱女孩的外形依据。以正面定同一张成年女性的脸、五官距离、眼色、笑容和发型，侧背只辅助服装结构。浅金外翘短双尾配酒红发结、金星红绒圣诞帽、白绒披肩与颈间金铃、红色上衣、双臂黑色折纹、红色露指手套与绿金腕结、墨绿金边雪花裙和树形腰扣全部保留。两张三视图各自只代表一人。\n@图1 是日常玄关，@图2 是同一玄关亮灯后的状态。灰绿门、黄铜智能锁、右侧窄白墙、浅木柜、原有柜灯、浅色水磨石地面固定。只改变指定的小范围节日布置。前 8 秒全程同一只无字原色瓦楞搬家箱，足以容纳一位屈膝下蹲的成年人，箱体尺寸恒定。\n@图3 只决定最后 2 秒前景装饰和最终构图。金绳固定在 c 和 万 的金环上，整行字占画宽约九成，樱桃红玻璃质感、金色细边和雪花、奶白积雪、松枝珍珠及小铃照原样。深发双髻的茱莉是字标上的小像，位置在第二个 o 的上沿，即 p 左邻。左下送礼者延续出箱女孩造型。两者均为独立片尾前景。\n\n【摄影质感】\n像真实演员在家门口拍摄。自然的骨骼、肌肉与指节受力，皮肤保留细小毛孔和绒毛，眼神光随视线移动，呼吸带动衣料，笑起来面颊和眼尾联动。黑衣褶皱、白绒细丝、丝绒、薄纱、瓦楞切边及脚下接触阴影可辨。玄关柔光补脸，肤色自然，固定白平衡，保留高光层次、暗部细节和正常快门运动模糊。灯珠亮而有边界。\n下列逐秒标注的分镜草图只指示站位、动作方向、箱体占比和遮挡。忽略草图中的人物长相、表情细节、纸面、颜色、线条和箭头。人物外形只取三视图，实拍层始终保持真人质感。\n\n【逐秒动作】\n0.00–1.00 秒｜回头找路\n一开场男孩已经背对镜头往屋里倒退，箱子夹在他和门之间。两掌扣住左右棱，肘向外撑开。箱顶高过头顶，约在画高一成处，箱底垂到大腿，正面占画宽约六至七成。0.51 秒左脚向画左下试探落地，隔着左肩回望镜头，眼睛略睁、嘴微张，像在确认身后有没有障碍。0.92 秒重心跟上，指节仍紧贴纸板。0.50 秒看 @图6。\n\n1.00–2.00 秒｜收回视线，稳住箱子\n1.10 秒先把视线收回，头转向箱子，肩膀稍后跟回正。1.44 秒镜头只见后脑和一侧眼镜腿。1.71 秒另一只脚跟进，两手顺着箱棱微调支点，靠近镜头的背部羊纹自然变大。箱顶轻轻向镜头倾，露出中央的合盖缝。双脚仍错开，后方的门顺势回合。1.50 秒看 @图7。\n\n2.00–3.00 秒｜给门框让出一条缝\n2.10 秒男孩往画右下侧头探看，右肩压低，腰背随之侧倾，大箱子往画左错开，左棱短暂出画，右棱约在画宽三分之二处。2.50 秒侧倾最深，两掌始终扶住箱侧，手臂吃力却没有打滑。2.75 秒人回到中线，门在身后合上，门锁、柜沿随即对齐 @图1。2.90 秒屈髋屈膝，箱子开始快速下沉。2.28 秒看 @图8。\n\n3.00–4.00 秒｜落地后多停半拍\n男孩背部向前折，短暂遮住大半箱面。3.13 秒箱顶后沿降到画面中段。3.25 秒箱底接触地面，3.30 秒重量落实，纸板轻颤一下就停。手掌卸力再松开，身体因惯性多沉一点，3.57 秒后只留后脑和肩膀在右下角。他低头盯着安静的箱缝。落稳后箱顶后沿约在画高 57%，前沿约 89%，前缘宽约四分之三，透视近宽远窄，落点从此固定。3.13 秒下放看 @图9，3.83 秒停顿看 @图10。\n\n4.00–5.00 秒｜先见帽尖，再见人\n4.10 秒仍然合盖。4.37 秒中缝突然张开，两片长盖各绕自己的外侧折痕掀起，4.50 秒形成窄口，4.60 秒接近竖直再向外倒，前后短盖紧跟着翻落。4.76 秒先见手套、红帽和白绒边，女孩还低着头，仅箱内壁泛淡淡暖红。4.93 秒她从箱内蹬起、肩向两侧打开，男孩的后脑在箱外前景短暂遮住她下半身，随即往下沿撤。此时右墙和柜格仍然是日常状态。4.50 秒看 @图11，4.76 秒看 @图12，4.93 秒看 @图13。\n\n5.00–6.00 秒｜抬眼笑，再亮灯\n女孩挺起上身，5.14 秒抬眼，5.20 秒望向镜头，眼尾弯起，笑意从嘴角带到面颊，自然露齿。男孩完全退出下沿。她双手沿原片展臂轨迹牵开绿金裙纱，脚始终留在箱内，小腿被前沿遮住。笑脸已经清楚，5.33 秒才在两帧内显出 @图2 右上角的垂挂松枝、红莓、酒红蝴蝶结和一对金铃，枝间微灯与柜格里的白色小屋灯同时亮起，随后常亮。只给附近墙面添暖色反光。5.70 秒起身的冲力收住，胯略偏画左，头肩略偏画右，画左的手稍高，帽球和发梢迟半拍落下。5.20 秒未亮灯看 @图14，5.70 秒亮灯后看 @图15。\n\n6.00–7.00 秒｜笑着稳住姿势\n保持原片近乎静止的停留。女孩仍看镜头，手指捏住两侧裙纱，手腕高度不变。6.10 秒帽球最后轻颤一下，6.50 秒薄纱在两手间回落一点，肩头只见细微呼吸。6.90 秒裙边余摆收尽。笑意和眼神持续，鼻翼、嘴角自然放松，双脚、纸箱、门和灯饰原位不动。6.50 秒看 @图16。\n\n7.00–8.00 秒｜给观众看清这张笑脸\n保持同一姿态和原景别。7.30 秒、7.70 秒的音乐拍点让笑容停留，不再添加第二次动作。手仍牵着裙纱，目光和镜头相接，白绒、眼神光与发丝保持清楚。直到 8.00 秒前，实拍层仍是清晰的同一帧构图。7.83 秒看 @图17。\n\n8.00–9.00 秒｜金绳绷紧，小像探头\n8.00 秒锁死上一瞬的实拍底图，整层迅速失焦、轻压暗，到 8.40 秒只剩红帽、白绒、绿裙与箱口的柔软色块。前景始终清晰。8.09 秒两根金绳牵着整行「cooper 万」从画顶落下，8.49 秒绳子绷紧，字心落到画高 60%，8.69 秒弹回 49%，8.89 秒在 52% 附近悬稳。小铃滞后轻摆。回弹将近结束时，茱莉从第二个 o 后面探出双髻与眼睛，戴露指手套的双拳并拢托住下巴，微歪头，娇羞地抬眼望向镜头，脸旁亮出两颗小粉心。8.49 秒低点看 @图18，8.90 秒托腮看 @图19。\n\n9.00–10.00 秒｜把礼物递到眼前\n字标与托腮小像保持清晰。9.00 秒送礼女孩从画面左下边缘探进来，右手扒住左边框，左掌已托着系金带的墨绿礼盒，先低头看一眼礼物。肩膀带着上臂、弯肘、前臂、手掌与礼物一同入画，肘尖与画底留缝。9.29 秒她抬眼冲镜头笑，肩膀前送、左肘自然展开，将礼物从胸前递向观众。掌心始终贴住盒底，拇指扶侧面。手和礼物一起轻缓摇一次，从微偏左到 9.69 秒微偏右，幅度各约 5 度，9.90 秒回正。她无声地笑出「圣诞快乐～」的口型，金丝带跟着轻颤。最后稳在 @图3 的布局，文字最醒目。9.16 秒入画看 @图20，9.82 秒送礼看 @图21。\n\n【音乐】按所附原声从头同步播放，前 8 秒不变速、不断拍。8.00 秒起跟随音轨平滑渐远，10.00 秒归零，口型无声。\n\n【反提示词与硬性限制】\n禁止改动三视图的身份、年龄感、五官、脸形、眼色、发色、发型、身材比例、服装剪裁、花纹方向、臂纹和饰品。禁止串脸、变脸、身份漂移、三视图变三个人、额外路人、男孩戴起兜帽、眼镜闪失、羊纹变龙纹、改回原片黑衣女孩或红短裙。禁止把草图脸、动作箭头、铅笔线、格子、灰度深度图、三视图背景、封面沙发或平台界面带入实拍。禁止漫画化、游戏渲染感、塑料皮、蜡像磨皮、假笑、牙齿闪烁、闭眼僵住、表情抽动。\n禁止新增肢体、多指、手指融合、断臂、反关节、手掌悬空、礼盒漂浮、手从底部单独伸入、手穿箱壁、纸板穿人。禁止缩小纸箱、改换纸箱、落地滑移、盖片凭空消失、未开盖先露脸、男孩跳进箱子、女孩跨出箱子、二次起跳或跳舞。\n禁止剪切换镜、逐秒跳切、推拉摇移、抖动、变焦、镜像、换房、移动门框和家具、门锁漂移、地缝跳动。禁止提前布置或亮灯、整屏闪白、另加圣诞树和满墙彩灯、局部过曝、肤色泛红、死黑、光晕遮脸、频闪和自动曝光抽动。\n禁止提前定格、背景重新活动、片尾前景跟着模糊、两个前景人物互换、遮住 o 的字孔、丢金绳、错拼、重字、加中点、把 万 改为繁体。仅一行「cooper 万」，全小写英文、一个空格、简体万。无其他文字、祝福字幕、水印、新音乐、配音、旁白或附加音效。", "one": "制作 10.00 秒、竖屏 9∶16、1080P 真人实拍感圣诞短片。0–8 秒同一玄关、同一固定机位、一镜到底。8–10 秒只冻结并虚化实拍背景，片尾前景单独运动。下文各秒连续衔接，所有时间均从片头起算，左右以观众视角为准。\n\n【参考素材分工】\n@视频1 控制前 8 秒机位、焦段、原速走位、体积、前后遮挡和动作时机。沿用室内略高的轻俯拍，镜头不跟人走。@音频1 从 0 秒对齐，作为全片唯一原声。草图与深度冲突时，以深度的运动路径和透视为准。\n@图5 是唯一搬箱男孩的外形依据。短黑发、细黑框眼镜、脸形与五官比例、身高体态严格对齐同一位青年。宽松黑卫衣的帽子始终放在背后，正面素黑，袖口金祥云，背后金圆框内蓝白卷角羊与祥云，大小、朝向、位置固定。宽松黑裤和白鞋不变。\n@图4 是唯一出箱女孩的外形依据。以正面定同一张成年女性的脸、五官距离、眼色、笑容和发型，侧背只辅助服装结构。浅金外翘短双尾配酒红发结、金星红绒圣诞帽、白绒披肩与颈间金铃、红色上衣、双臂黑色折纹、红色露指手套与绿金腕结、墨绿金边雪花裙和树形腰扣全部保留。两张三视图各自只代表一人。\n@图1 是日常玄关，@图2 是同一玄关亮灯后的状态。灰绿门、黄铜智能锁、右侧窄白墙、浅木柜、原有柜灯、浅色水磨石地面固定。只改变指定的小范围节日布置。前 8 秒全程同一只无字原色瓦楞搬家箱，足以容纳一位屈膝下蹲的成年人，箱体尺寸恒定。\n@图3 只决定最后 2 秒前景装饰和最终构图。金绳固定在 c 和 万 的金环上，整行字占画宽约九成，樱桃红玻璃质感、金色细边和雪花、奶白积雪、松枝珍珠及小铃照原样。深发双髻的茱莉是字标上的小像，位置在第二个 o 的上沿，即 p 左邻。左下送礼者延续出箱女孩造型。两者均为独立片尾前景。\n\n【摄影质感】\n像真实演员在家门口拍摄。自然的骨骼、肌肉与指节受力，皮肤保留细小毛孔和绒毛，眼神光随视线移动，呼吸带动衣料，笑起来面颊和眼尾联动。黑衣褶皱、白绒细丝、丝绒、薄纱、瓦楞切边及脚下接触阴影可辨。玄关柔光补脸，肤色自然，固定白平衡，保留高光层次、暗部细节和正常快门运动模糊。灯珠亮而有边界。\n@图6 只示意 4.93 秒出箱时的前后站位和运动方向。忽略草图中的人物长相、表情细节、纸面、颜色、线条和箭头。人物外形只取三视图，实拍层始终保持真人质感。\n\n【逐秒动作】\n0.00–1.00 秒｜回头找路\n一开场男孩已经背对镜头往屋里倒退，箱子夹在他和门之间。两掌扣住左右棱，肘向外撑开。箱顶高过头顶，约在画高一成处，箱底垂到大腿，正面占画宽约六至七成。0.51 秒左脚向画左下试探落地，隔着左肩回望镜头，眼睛略睁、嘴微张，像在确认身后有没有障碍。0.92 秒重心跟上，指节仍紧贴纸板。\n\n1.00–2.00 秒｜收回视线，稳住箱子\n1.10 秒先把视线收回，头转向箱子，肩膀稍后跟回正。1.44 秒镜头只见后脑和一侧眼镜腿。1.71 秒另一只脚跟进，两手顺着箱棱微调支点，靠近镜头的背部羊纹自然变大。箱顶轻轻向镜头倾，露出中央的合盖缝。双脚仍错开，后方的门顺势回合。\n\n2.00–3.00 秒｜给门框让出一条缝\n2.10 秒男孩往画右下侧头探看，右肩压低，腰背随之侧倾，大箱子往画左错开，左棱短暂出画，右棱约在画宽三分之二处。2.50 秒侧倾最深，两掌始终扶住箱侧，手臂吃力却没有打滑。2.75 秒人回到中线，门在身后合上，门锁、柜沿随即对齐 @图1。2.90 秒屈髋屈膝，箱子开始快速下沉。\n\n3.00–4.00 秒｜落地后多停半拍\n男孩背部向前折，短暂遮住大半箱面。3.13 秒箱顶后沿降到画面中段。3.25 秒箱底接触地面，3.30 秒重量落实，纸板轻颤一下就停。手掌卸力再松开，身体因惯性多沉一点，3.57 秒后只留后脑和肩膀在右下角。他低头盯着安静的箱缝。落稳后箱顶后沿约在画高 57%，前沿约 89%，前缘宽约四分之三，透视近宽远窄，落点从此固定。\n\n4.00–5.00 秒｜先见帽尖，再见人\n4.10 秒仍然合盖。4.37 秒中缝突然张开，两片长盖各绕自己的外侧折痕掀起，4.50 秒形成窄口，4.60 秒接近竖直再向外倒，前后短盖紧跟着翻落。4.76 秒先见手套、红帽和白绒边，女孩还低着头，仅箱内壁泛淡淡暖红。4.93 秒她从箱内蹬起、肩向两侧打开，男孩的后脑在箱外前景短暂遮住她下半身，随即往下沿撤。此时右墙和柜格仍然是日常状态。4.93 秒前后遮挡看 @图6。\n\n5.00–6.00 秒｜抬眼笑，再亮灯\n女孩挺起上身，5.14 秒抬眼，5.20 秒望向镜头，眼尾弯起，笑意从嘴角带到面颊，自然露齿。男孩完全退出下沿。她双手沿原片展臂轨迹牵开绿金裙纱，脚始终留在箱内，小腿被前沿遮住。笑脸已经清楚，5.33 秒才在两帧内显出 @图2 右上角的垂挂松枝、红莓、酒红蝴蝶结和一对金铃，枝间微灯与柜格里的白色小屋灯同时亮起，随后常亮。只给附近墙面添暖色反光。5.70 秒起身的冲力收住，胯略偏画左，头肩略偏画右，画左的手稍高，帽球和发梢迟半拍落下。\n\n6.00–7.00 秒｜笑着稳住姿势\n保持原片近乎静止的停留。女孩仍看镜头，手指捏住两侧裙纱，手腕高度不变。6.10 秒帽球最后轻颤一下，6.50 秒薄纱在两手间回落一点，肩头只见细微呼吸。6.90 秒裙边余摆收尽。笑意和眼神持续，鼻翼、嘴角自然放松，双脚、纸箱、门和灯饰原位不动。\n\n7.00–8.00 秒｜给观众看清这张笑脸\n保持同一姿态和原景别。7.30 秒、7.70 秒的音乐拍点让笑容停留，不再添加第二次动作。手仍牵着裙纱，目光和镜头相接，白绒、眼神光与发丝保持清楚。直到 8.00 秒前，实拍层仍是清晰的同一帧构图。\n\n8.00–9.00 秒｜金绳绷紧，小像探头\n8.00 秒锁死上一瞬的实拍底图，整层迅速失焦、轻压暗，到 8.40 秒只剩红帽、白绒、绿裙与箱口的柔软色块。前景始终清晰。8.09 秒两根金绳牵着整行「cooper 万」从画顶落下，8.49 秒绳子绷紧，字心落到画高 60%，8.69 秒弹回 49%，8.89 秒在 52% 附近悬稳。小铃滞后轻摆。回弹将近结束时，茱莉从第二个 o 后面探出双髻与眼睛，戴露指手套的双拳并拢托住下巴，微歪头，娇羞地抬眼望向镜头，脸旁亮出两颗小粉心。\n\n9.00–10.00 秒｜把礼物递到眼前\n字标与托腮小像保持清晰。9.00 秒送礼女孩从画面左下边缘探进来，右手扒住左边框，左掌已托着系金带的墨绿礼盒，先低头看一眼礼物。肩膀带着上臂、弯肘、前臂、手掌与礼物一同入画，肘尖与画底留缝。9.29 秒她抬眼冲镜头笑，肩膀前送、左肘自然展开，将礼物从胸前递向观众。掌心始终贴住盒底，拇指扶侧面。手和礼物一起轻缓摇一次，从微偏左到 9.69 秒微偏右，幅度各约 5 度，9.90 秒回正。她无声地笑出「圣诞快乐～」的口型，金丝带跟着轻颤。最后稳在 @图3 的布局，文字最醒目。\n\n【音乐】按所附原声从头同步播放，前 8 秒不变速、不断拍。8.00 秒起跟随音轨平滑渐远，10.00 秒归零，口型无声。\n\n【反提示词与硬性限制】\n禁止改动三视图的身份、年龄感、五官、脸形、眼色、发色、发型、身材比例、服装剪裁、花纹方向、臂纹和饰品。禁止串脸、变脸、身份漂移、三视图变三个人、额外路人、男孩戴起兜帽、眼镜闪失、羊纹变龙纹、改回原片黑衣女孩或红短裙。禁止把草图脸、动作箭头、铅笔线、格子、灰度深度图、三视图背景、封面沙发或平台界面带入实拍。禁止漫画化、游戏渲染感、塑料皮、蜡像磨皮、假笑、牙齿闪烁、闭眼僵住、表情抽动。\n禁止新增肢体、多指、手指融合、断臂、反关节、手掌悬空、礼盒漂浮、手从底部单独伸入、手穿箱壁、纸板穿人。禁止缩小纸箱、改换纸箱、落地滑移、盖片凭空消失、未开盖先露脸、男孩跳进箱子、女孩跨出箱子、二次起跳或跳舞。\n禁止剪切换镜、逐秒跳切、推拉摇移、抖动、变焦、镜像、换房、移动门框和家具、门锁漂移、地缝跳动。禁止提前布置或亮灯、整屏闪白、另加圣诞树和满墙彩灯、局部过曝、肤色泛红、死黑、光晕遮脸、频闪和自动曝光抽动。\n禁止提前定格、背景重新活动、片尾前景跟着模糊、两个前景人物互换、遮住 o 的字孔、丢金绳、错拼、重字、加中点、把 万 改为繁体。仅一行「cooper 万」，全小写英文、一个空格、简体万。无其他文字、祝福字幕、水印、新音乐、配音、旁白或附加音效。"};
+const $=i=>document.getElementById(i),v=$('v'),a=$('a'),sk=$('sketch');
+let t=0,playing=false,timer=0,index=-1,pos=-1,mode='all',raf=0;
+function msg(s){clearTimeout(timer);$('msg').textContent=s;timer=setTimeout(()=>$('msg').textContent='',2400)}
+const secs=seq.map(([label],i)=>{
+ let b=document.createElement('button');b.innerHTML='<b>'+i+' – '+(i+1)+' s</b>'+label;b.onclick=()=>go(i);$('secs').append(b);return b;
+});
+const cards=shots.map(([num,time,name,url],i)=>{
+ let b=document.createElement('button');b.innerHTML='<span class="idx">'+String(num).padStart(2,'0')+'</span><img alt="'+name+'" src="'+url+'"><small>'+time.toFixed(2)+' s</small>'+name;
+ b.onclick=()=>{go(time);$('top').scrollIntoView({block:'nearest',behavior:'smooth'})};$('grid').append(b);return b;
+});
+const starts=[0,1.1,2.07,3,3.48,4.37,4.7,4.85,5.1,5.33,6,7,8.09,8.75,9,9.29];
+function at(x){
+ t=Math.min(10,Math.max(0,x));$('clock').textContent=t.toFixed(2);$('seek').value=t;
+ let i=Math.min(9,Math.floor(t)),j=starts.findLastIndex(s=>t>=s);
+ if(index!==j){
+  index=j;let [num,time,name,url]=shots[j];sk.src=url;sk.alt=name;$('full').href=url;$('caption').textContent=time.toFixed(2)+' s · '+name;
+  cards.forEach((b,k)=>b.classList.toggle('on',k===j))
+ }
+ if(pos!==i){pos=i;let [label,title,body,refs]=seq[i];$('head').textContent=title;$('desc').textContent=body;
+  $('ref').textContent=mode==='all'?refs:(i===4?'文件 13 作为 @图6 上传，提示 4.93 秒的前后遮挡。':'此秒的草图只供人工核对。');
+  $('deep').textContent=i<8?'30 fps':'底图定格';
+  secs.forEach((b,k)=>b.classList.toggle('on',k===i))
+ }
+ $('phase').textContent=t<4.37?'实拍 · 搬箱':t<5.33?'实拍 · 出箱':t<8?'实拍 · 亮灯':'片尾 · 背景虚化';
+}
+function stop(){playing=false;cancelAnimationFrame(raf);v.pause();a.pause();$('play').textContent='▶ 播放对照'}
+function go(x){stop();a.currentTime=x;v.currentTime=Math.min(9.98,x);at(x)}
+function tick(){if(!playing)return;at(a.currentTime);if(a.ended||t>=10){stop();at(10);return}
+ if(t<9.95&&Math.abs(v.currentTime-t)>.09&&!v.seeking)v.currentTime=t;raf=requestAnimationFrame(tick)}
+$('play').onclick=async()=>{
+ if(playing){stop();return}if(t>=9.995)go(0);playing=true;
+ $('play').textContent='Ⅱ 暂停';
+ try{await Promise.all([v.play(),a.play()]);if(playing)tick()}catch(e){if(playing){stop();msg('请先完整解压并用 Chrome 或 Edge 打开本页。')}}
+};
+a.onended=()=>{stop();at(10)};$('seek').oninput=e=>go(+e.target.value);$('reset').onclick=()=>go(0);$('mute').onclick=()=>{a.muted=!a.muted;$('mute').textContent=a.muted?'打开原声':'静音'};
+function setMode(){
+ mode=$('mode').value;const one=mode==='one';
+ $('help').innerHTML=one?'<strong>单图版 · 8 个文件</strong>　按 01–05、13、22、23 上传。文件 13 对应 @图6。':'<strong>逐秒版 · 23 个文件</strong>　按 01–21 上传图片，再传 22 深度、23 原声。';
+ $('copyinfo').textContent=(one?'单图版 · 仅引用 4.93 秒的站位草图。':'逐秒版 · 每秒都有参考，分镜之间连续拍摄。')+' 单输入框复制全文，有反向栏时分开复制。';
+ $('paste').value=prompts[mode];pos=-1;at(t)
+}
+$('mode').onchange=setMode;setMode();
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+ const p=prompts[mode],i=p.indexOf('【反提示词与硬性限制】'),m=b.dataset.copy;
+ const start=m==='neg'?i:0,end=m==='pos'?p.slice(0,i).trimEnd().length:p.length,s=p.slice(start,end);
+ let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){
+ let tx=$('paste'),open=$('viewer').open;$('viewer').open=true;tx.focus({preventScroll:true});tx.setSelectionRange(start,end);try{ok=document.execCommand('copy')}catch(e){}
+ if(ok)$('viewer').open=open;else tx.scrollIntoView()
+ }
+ msg(ok?((mode==='one'?'单图版':'逐秒版')+' · 已复制'+({all:'全文',pos:'正向',neg:'反向'}[m])):'文字已选中，请按 Ctrl+C 复制');
+});
+</script>
+</body></html>
